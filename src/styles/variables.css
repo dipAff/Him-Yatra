@@ -1,0 +1,79 @@
+/* ==========================================================================
+   Him Yatra — Design System & CSS Variables
+   Deep Himalayan Twilight (#0B1A1F) + Alpine Pine + Gold (#E8B65A) + Off-White (#F7F3EA)
+   ========================================================================== */
+
+:root {
+  /* Hero & Dark Surface System */
+  --bg-base: #0b1a1f;
+  /* FIX 1: Lighter, vivid mountain overlay keeping bottom dark for >=4.5:1 contrast */
+  --bg-overlay: linear-gradient(
+    180deg,
+    rgba(8, 22, 24, 0.35) 0%,
+    rgba(11, 26, 31, 0.25) 45%,
+    rgba(11, 26, 31, 0.9) 100%
+  );
+  --cta-gradient: linear-gradient(135deg, #e8552d 0%, #ff7a3d 100%);
+  /* FIX 5: Brighter gold accent */
+  --accent-gold: #f2b94b;
+  --text-primary: #f7f3ea;
+  --text-muted: #c9c4b8;
+  --label-color: #d9d4c7;
+
+  /* Supporting Alpine & Pine Palette */
+  --color-navy-deep: #0b1a1f;
+  --color-navy: #142c40;
+  --color-pine-deep: #123028;
+  --color-pine: #1b4d3e;
+  --color-pine-hover: #143b30;
+  --color-sage: #4ea885;
+  --color-sage-light: #9ed8bf;
+
+  --color-obsidian: #0b1a1f;
+  --color-charcoal: #112329;
+  --color-charcoal-card: #132830;
+  --color-border-dark: rgba(247, 243, 234, 0.14);
+
+  /* Light Editorial Neutrals */
+  --color-stone: #f3f1eb;
+  --color-cream: #f9f7f2;
+  --color-white: #ffffff;
+  --color-offwhite: #f7f3ea;
+  --color-border-light: #e0ddd3;
+
+  /* Typography Colors */
+  --color-ink: #122023;
+  --color-ink-muted: #4c5b5e;
+  --color-ink-subtle: #6f7d80;
+  --color-on-dark: #f7f3ea;
+  --color-on-dark-muted: #c9c4b8;
+
+  /* Semantic & Accent */
+  --color-gold: #f2b94b;
+  --color-emerald: #1b6e4e;
+  --color-emerald-bg: rgba(27, 110, 78, 0.11);
+  --color-slate-bg: rgba(20, 44, 64, 0.08);
+  --color-warning: #9a5b13;
+
+  /* Typography */
+  --font-display: 'Anton', 'Oswald', Impact, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Radii & Shadows */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 30px rgba(11, 26, 31, 0.08);
+  --shadow-card-hover: 0 20px 44px rgba(11, 26, 31, 0.16);
+  --shadow-modal: 0 32px 80px rgba(5, 14, 18, 0.62);
+
+  /* Spacing & Layout */
+  --container-max: 1320px;
+  --section-pad-y: clamp(4rem, 7vw, 6.25rem);
+  --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
