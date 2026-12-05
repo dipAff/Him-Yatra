@@ -66,7 +66,6 @@
           onOpenBooking: handleOpenBooking,
           onSelectDestination: handleSelectDestination,
         }),
-        h(window.StatsStrip, { stats: data.stats }),
         h(window.DestinationsSection, {
           destinations: data.destinations,
           onSelectDestination: handleSelectDestination,

@@ -1,10 +1,10 @@
 /* ==========================================================================
    HeroSection Component
-   Twilight #0B1A1F Mountain Backdrop + Trust Badge + Finder Card + 3-Card Deck
+   Kedarnath Temple Full-Bleed Hero + Left Finder Stack + Bottom-Right Scrollable Destinations
    ========================================================================== */
 
 (function () {
-  const { useState, createElement: h } = React;
+  const { useState, useRef, createElement: h } = React;
 
   window.HeroSection = function HeroSection({
     destinations,
@@ -13,11 +13,11 @@
     onOpenBooking,
     onSelectDestination,
   }) {
-    const [destination, setDestination] = useState('all');
-    const [travelDate, setTravelDate] = useState('2027-04-15');
+    const [destination, setDestination] = useState('kedarnath-yatra');
+    const [travelDate, setTravelDate] = useState('2027-05-15');
     const [travelers, setTravelers] = useState('2');
-    const [tripStyle, setTripStyle] = useState('All');
-    const [cardOffset, setCardOffset] = useState(0);
+    const [tripStyle, setTripStyle] = useState('Spiritual Yatras');
+    const destTrackRef = useRef(null);
 
     function handleSearchSubmit(e) {
       e.preventDefault();
@@ -33,239 +33,190 @@
       const selectedDest = destinations.find((d) => d.id === destination);
       onOpenBooking({
         mode: 'custom',
-        preferredDestination: selectedDest ? selectedDest.name : '',
+        preferredDestination: selectedDest ? selectedDest.name : 'Kedarnath & Tungnath',
         travelDate,
         travelers: Number(travelers) || 2,
-        category: tripStyle !== 'All' ? tripStyle : 'Mountain Treks',
+        category: tripStyle !== 'All' ? tripStyle : 'Spiritual Yatras',
       });
     }
 
-    // Cycle 3 visible destination cards smoothly using Prev / Next controls
-    const visibleCards = [0, 1, 2].map(
-      (idx) => destinations[(cardOffset + idx) % destinations.length]
-    );
-
-    function handlePrevCards() {
-      setCardOffset((prev) => (prev - 1 + destinations.length) % destinations.length);
-    }
-
-    function handleNextCards() {
-      setCardOffset((prev) => (prev + 1) % destinations.length);
+    function scrollDestinations(direction) {
+      if (!destTrackRef.current) return;
+      destTrackRef.current.scrollBy({
+        left: direction * 280,
+        behavior: 'smooth',
+      });
     }
 
     return h(
       'section',
-      { id: 'top', className: 'hero', 'aria-label': 'Himalayan Yatra Tour Finder' },
-      h('div', {
-        className: 'hero-bg-photo',
-        role: 'img',
-        'aria-label': 'Snow-capped Himalayan peaks above alpine pine forests',
-      }),
-      /* FIX 9: Watermark removed */
-      h('div', { className: 'hero-bg-overlay' }),
-      /* FIX 3: Warm sunrise glow behind the traveler */
-      h('div', { className: 'hero-sunrise-glow', 'aria-hidden': 'true' }),
+      { id: 'top', className: 'hero', 'aria-label': 'Him Yatra Hero' },
+
+      /* 1. Full-Bleed Kedarnath Temple Background */
+      h(
+        'div',
+        { className: 'hero-media' },
+        h('img', {
+          src: './images/kedarnath.jpg',
+          alt: 'Golden sunrise over Kedarnath Temple and snow-capped Garhwal peaks',
+          className: 'hero-bg-photo',
+        }),
+        h('div', { className: 'hero-bg-overlay', 'aria-hidden': 'true' })
+      ),
+
+      /* 2. Hero Foreground Content Container */
       h(
         'div',
         { className: 'hero-container' },
-        // Centered Trust Badge (FIX 6)
         h(
           'div',
-          { className: 'trust-badge-wrapper' },
+          { className: 'hero-stage' },
+
+          /* Left Column Stack: Headline + Book Now CTA + Compact Tour Finder */
           h(
             'div',
-            { className: 'trust-badge' },
-            h('span', { className: 'trust-dot', 'aria-hidden': 'true' }),
-            h('span', null, h('strong', null, '18,500+'), ' Happy Yatris'),
-            h('span', { className: 'trust-sep' }, '•'),
+            { className: 'hero-left-stack' },
             h(
-              'span',
-              null,
-              h('strong', null, '4.9'),
-              ' ',
-              h('span', { className: 'trust-star', 'aria-hidden': 'true' }, '★'),
-              ' ',
-              h('span', { style: { color: 'var(--text-muted)' } }, '(3,000+ Reviews)')
-            )
-          )
-        ),
-        // 3-Column Hero Grid
-        h(
-          'div',
-          { className: 'hero-grid' },
-          // LEFT COLUMN: Tour & Package Finder (FIX 1 & FIX 7)
-          h(
-            'aside',
-            { className: 'finder-card', 'aria-labelledby': 'finder-heading' },
-            h('p', { className: 'finder-kicker' }, 'Shimla’s Trusted Mountain Planners'),
-            h('h1', { id: 'finder-heading', className: 'finder-title' }, 'TOUR & PACKAGE FINDER'),
-            h(
-              'form',
-              { onSubmit: handleSearchSubmit },
+              'div',
+              { className: 'hero-headline-block' },
+              h('h1', { className: 'hero-main-title' }, 'HIM YATRA'),
               h(
-                'div',
-                { className: 'finder-form-group' },
-                h('label', { htmlFor: 'hero-dest', className: 'finder-label' }, 'Where To?'),
-                h(
-                  'select',
-                  {
-                    id: 'hero-dest',
-                    className: 'finder-control',
-                    value: destination,
-                    onChange: (e) => setDestination(e.target.value),
-                  },
-                  h('option', { value: 'all' }, 'All Himachal & Uttarakhand Destinations'),
-                  destinations.map((d) =>
-                    h('option', { key: d.id, value: d.id }, `${d.name} (${d.state})`)
-                  )
-                )
+                'p',
+                { className: 'hero-main-subtitle' },
+                'Sacred Peaks. Unforgettable Journey.'
               ),
               h(
-                'div',
-                { className: 'finder-form-row' },
+                'a',
+                { href: '#book', className: 'btn-book-now' },
+                'Book Now'
+              )
+            ),
+
+            /* Compact Glass Tour & Package Finder */
+            h(
+              'aside',
+              { className: 'finder-card', 'aria-labelledby': 'finder-heading' },
+              h('p', { className: 'finder-kicker' }, 'Shimla’s Trusted Mountain Planners'),
+              h('h2', { id: 'finder-heading', className: 'finder-title' }, 'TOUR & PACKAGE FINDER'),
+              h(
+                'form',
+                { onSubmit: handleSearchSubmit },
                 h(
                   'div',
-                  null,
-                  h('label', { htmlFor: 'hero-date', className: 'finder-label' }, 'Departure Date'),
-                  h('input', {
-                    id: 'hero-date',
-                    type: 'date',
-                    min: '2026-01-01',
-                    max: '2028-12-31',
-                    className: 'finder-control',
-                    value: travelDate,
-                    onChange: (e) => setTravelDate(e.target.value),
-                  })
+                  { className: 'finder-form-row' },
+                  h(
+                    'div',
+                    null,
+                    h('label', { htmlFor: 'hero-dest', className: 'finder-label' }, 'Where To?'),
+                    h(
+                      'select',
+                      {
+                        id: 'hero-dest',
+                        className: 'finder-control',
+                        value: destination,
+                        onChange: (e) => setDestination(e.target.value),
+                      },
+                      h('option', { value: 'all' }, 'All Destinations'),
+                      destinations.map((d) =>
+                        h('option', { key: d.id, value: d.id }, `${d.name} (${d.state})`)
+                      )
+                    )
+                  ),
+                  h(
+                    'div',
+                    null,
+                    h('label', { htmlFor: 'hero-style', className: 'finder-label' }, 'Trip Category'),
+                    h(
+                      'select',
+                      {
+                        id: 'hero-style',
+                        className: 'finder-control',
+                        value: tripStyle,
+                        onChange: (e) => setTripStyle(e.target.value),
+                      },
+                      categories.map((c) => h('option', { key: c, value: c }, c))
+                    )
+                  )
                 ),
                 h(
                   'div',
-                  null,
-                  h('label', { htmlFor: 'hero-guests', className: 'finder-label' }, 'Travelers'),
+                  { className: 'finder-form-row' },
                   h(
-                    'select',
-                    {
-                      id: 'hero-guests',
+                    'div',
+                    null,
+                    h('label', { htmlFor: 'hero-date', className: 'finder-label' }, 'Departure Date'),
+                    h('input', {
+                      id: 'hero-date',
+                      type: 'date',
+                      min: '2026-01-01',
+                      max: '2028-12-31',
                       className: 'finder-control',
-                      value: travelers,
-                      onChange: (e) => setTravelers(e.target.value),
-                    },
-                    ['1', '2', '4', '6', '8', '12+'].map((n) =>
-                      h(
-                        'option',
-                        { key: n, value: n.replace('+', '') },
-                        `${n} ${n === '1' ? 'Traveler' : 'Travelers'}`
+                      value: travelDate,
+                      onChange: (e) => setTravelDate(e.target.value),
+                    })
+                  ),
+                  h(
+                    'div',
+                    null,
+                    h('label', { htmlFor: 'hero-guests', className: 'finder-label' }, 'Travelers'),
+                    h(
+                      'select',
+                      {
+                        id: 'hero-guests',
+                        className: 'finder-control',
+                        value: travelers,
+                        onChange: (e) => setTravelers(e.target.value),
+                      },
+                      ['1', '2', '4', '6', '8', '12+'].map((n) =>
+                        h(
+                          'option',
+                          { key: n, value: n.replace('+', '') },
+                          `${n} ${n === '1' ? 'Traveler' : 'Travelers'}`
+                        )
                       )
                     )
                   )
-                )
-              ),
-              h(
-                'div',
-                { className: 'finder-form-group' },
-                h('label', { htmlFor: 'hero-style', className: 'finder-label' }, 'Trip Category'),
-                h(
-                  'select',
-                  {
-                    id: 'hero-style',
-                    className: 'finder-control',
-                    value: tripStyle,
-                    onChange: (e) => setTripStyle(e.target.value),
-                  },
-                  categories.map((c) => h('option', { key: c, value: c }, c))
-                )
-              ),
-              h(
-                'div',
-                { className: 'form-actions' },
-                h(
-                  'button',
-                  { type: 'submit', className: 'btn-search' },
-                  'Explore Packages'
                 ),
                 h(
-                  'button',
-                  {
-                    type: 'button',
-                    className: 'btn-quote',
-                    onClick: handleQuickCustom,
-                  },
-                  'Custom Quote'
-                )
-              )
-            )
-          ),
-
-          // FIX 1: Transparent PNG cutout centered directly on mountain background (no box or overlay div)
-          h(
-            'div',
-            { className: 'center-stage' },
-            h(
-              'div',
-              { className: 'departures-pill' },
-              h('span', { className: 'trust-dot', 'aria-hidden': 'true' }),
-              h('span', null, '2026–27 Departures Open')
-            ),
-            h(
-              'div',
-              { className: 'traveler-wrapper' },
-              h('img', {
-                src: './assets/images/traveler-cutout.png',
-                alt: 'Smiling Indian traveler holding a folded Himalayan trail map',
-                className: 'traveler-img',
-              })
-            )
-          ),
-
-          // RIGHT COLUMN: Editorial Story + 3-Card Deck + Clean Carousel Controls (FIX 2)
-          h(
-            'div',
-            { className: 'right-column' },
-            h(
-              'div',
-              { className: 'editorial-box' },
-              h(
-                'h2',
-                { className: 'editorial-heading' },
-                'Sacred Peaks, Pine Valleys & Stories Worth the Climb.'
-              ),
-              h(
-                'p',
-                { className: 'editorial-copy' },
-                'From Spiti’s moonland passes to Kedarnath’s morning aarti and romantic cedar chalets in Mashobra—crafted locally from The Mall Road, Shimla.'
-              )
-            ),
-            h(
-              'div',
-              { className: 'cards-section' },
-              h(
-                'div',
-                { className: 'destination-cards', id: 'destCarousel' },
-                visibleCards.map((card) =>
+                  'div',
+                  { className: 'form-actions-inline' },
+                  h(
+                    'button',
+                    { type: 'submit', className: 'btn-search' },
+                    'Explore Packages'
+                  ),
                   h(
                     'button',
                     {
-                      key: card.id,
                       type: 'button',
-                      className: 'dest-card',
-                      onClick: () => onSelectDestination(card.id),
-                      title: `Filter packages for ${card.name}`,
+                      className: 'btn-quote',
+                      onClick: handleQuickCustom,
                     },
-                    h('img', { src: card.image, alt: `${card.name}, ${card.state}` }),
-                    // FIX 4: Short single-line card label ("Kedarnath Ji")
-                    h('span', { className: 'dest-card-label' }, card.shortName || card.name)
+                    'Custom Quote'
                   )
                 )
-              ),
+              )
+            )
+          ),
+
+          /* Bottom-Right Scrollable Destinations Strip (Marked Area) */
+          h(
+            'div',
+            { className: 'hero-destinations-widget', 'aria-label': 'Scrollable Destinations' },
+            h(
+              'div',
+              { className: 'hero-dest-header' },
+              h('span', { className: 'hero-dest-heading' }, 'Destinations'),
               h(
                 'div',
-                { className: 'carousel-controls', 'aria-label': 'Destination card controls' },
+                { className: 'hero-dest-arrows' },
                 h(
                   'button',
                   {
                     type: 'button',
-                    className: 'carousel-btn',
-                    'aria-label': 'Previous destinations',
-                    onClick: handlePrevCards,
+                    className: 'hero-dest-arrow-btn',
+                    'aria-label': 'Scroll destinations left',
+                    onClick: () => scrollDestinations(-1),
                   },
                   h(
                     'svg',
@@ -275,7 +226,7 @@
                       viewBox: '0 0 24 24',
                       fill: 'none',
                       stroke: 'currentColor',
-                      strokeWidth: 2,
+                      strokeWidth: 2.2,
                       strokeLinecap: 'round',
                       strokeLinejoin: 'round',
                     },
@@ -286,9 +237,9 @@
                   'button',
                   {
                     type: 'button',
-                    className: 'carousel-btn',
-                    'aria-label': 'Next destinations',
-                    onClick: handleNextCards,
+                    className: 'hero-dest-arrow-btn',
+                    'aria-label': 'Scroll destinations right',
+                    onClick: () => scrollDestinations(1),
                   },
                   h(
                     'svg',
@@ -298,11 +249,38 @@
                       viewBox: '0 0 24 24',
                       fill: 'none',
                       stroke: 'currentColor',
-                      strokeWidth: 2,
+                      strokeWidth: 2.2,
                       strokeLinecap: 'round',
                       strokeLinejoin: 'round',
                     },
                     h('polyline', { points: '9 18 15 12 9 6' })
+                  )
+                )
+              )
+            ),
+            h(
+              'div',
+              { className: 'hero-dest-track', ref: destTrackRef },
+              destinations.map((dest) =>
+                h(
+                  'button',
+                  {
+                    key: dest.id,
+                    type: 'button',
+                    className: 'hero-dest-card',
+                    onClick: () => {
+                      if (typeof onSelectDestination === 'function') {
+                        onSelectDestination(dest.id);
+                      }
+                    },
+                    title: `Explore ${dest.name}`,
+                  },
+                  h('img', { src: dest.image, alt: `${dest.name}, ${dest.state}` }),
+                  h(
+                    'div',
+                    { className: 'hero-dest-card-meta' },
+                    h('span', { className: 'hero-dest-card-title' }, dest.name),
+                    h('span', { className: 'hero-dest-card-state' }, dest.state)
                   )
                 )
               )

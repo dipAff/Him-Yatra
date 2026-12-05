@@ -14,17 +14,6 @@
         { className: 'container' },
         h(
           'div',
-          { className: 'stats-header-line' },
-          h(
-            'p',
-            { className: 'stats-kicker' },
-            'TRUSTED BY TRAVELERS FROM ',
-            h('span', null, 'DELHI • MUMBAI • BENGALURU • PUNE • AHMEDABAD')
-          ),
-          h('span', { className: 'stats-routes-pill' }, 'HIMACHAL PRADESH & UTTARAKHAND SPECIALIST')
-        ),
-        h(
-          'div',
           { className: 'stats-grid' },
           stats.map((item) =>
             h(

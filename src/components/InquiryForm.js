@@ -190,17 +190,17 @@
     return h(
       'form',
       { onSubmit: handleSubmit, noValidate: true, method: 'post', autoComplete: 'on' },
-      // Honeypot field for bot deterrence
+      // Honeypot field for bot deterrence (no visible/copyable text)
       h(
         'div',
         { className: 'hp-field', 'aria-hidden': 'true' },
-        h('label', { htmlFor: `${idPrefix}-company-fax` }, 'Leave this field empty'),
         h('input', {
           id: `${idPrefix}-company-fax`,
           name: 'company_fax',
           type: 'text',
           tabIndex: -1,
           autoComplete: 'off',
+          'aria-label': 'Leave blank',
           value: honeypot,
           onChange: (e) => setHoneypot(e.target.value),
         })
@@ -397,15 +397,15 @@
           h(
             'label',
             { className: 'form-label', htmlFor: `${idPrefix}-notes` },
-            'Special Requests (Honeymoon decor, Senior care, Heli pass, Veg/Jain food)'
+            'Special Requests (Optional)'
           ),
           h('textarea', {
             id: `${idPrefix}-notes`,
-            rows: 2,
+            rows: 3,
             maxLength: 500,
             autoComplete: 'off',
-            className: 'form-control',
-            placeholder: 'Share kids ages, room preferences, or custom stops...',
+            className: 'form-control form-textarea',
+            placeholder: 'Honeymoon decor, senior care, heli pass, Veg/Jain meals, or custom stops...',
             value: notes,
             onChange: (e) => setNotes(e.target.value),
           })

@@ -45,7 +45,7 @@
         h(
           'div',
           { className: 'modal-hero-bar' },
-          h('img', { src: pkg.image, alt: pkg.title }),
+          h('img', { src: pkg.image, alt: pkg.title, loading: 'lazy' }),
           h(
             'button',
             {

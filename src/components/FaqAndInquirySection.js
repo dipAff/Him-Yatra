@@ -68,7 +68,7 @@
           ),
           h(
             'div',
-            { className: 'custom-trip-panel' },
+            { id: 'book', className: 'custom-trip-panel' },
             h('h3', null, 'Reserve Or Customize'),
             h(
               'p',

@@ -71,9 +71,9 @@
   --shadow-card-hover: 0 20px 44px rgba(11, 26, 31, 0.16);
   --shadow-modal: 0 32px 80px rgba(5, 14, 18, 0.62);
 
-  /* Spacing & Layout */
+  /* Spacing & Layout — FIX 12: Consistent 92px (80-100px) section spacing & unified container */
   --container-max: 1320px;
-  --section-pad-y: clamp(4rem, 7vw, 6.25rem);
+  --section-pad-y: 92px;
   --transition-fast: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
