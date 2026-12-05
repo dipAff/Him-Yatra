@@ -30,11 +30,6 @@
             'Destinations ',
             h('br'),
             'Travelers Love'
-          ),
-          h(
-            'p',
-            { className: 'section-desc-caps' },
-            'Explore high-altitude cold deserts, sacred Garhwal temple valleys, pine-scented colonial ridges, and emerald Himalayan trails.'
           )
         ),
         h(
